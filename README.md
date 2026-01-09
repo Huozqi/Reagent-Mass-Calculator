@@ -1,3 +1,5 @@
+[中文](#rmcreagent-mass-calculator投料量计算器) | [English](#rmc---reagent-mass-calculator)
+
 # RMC（Reagent Mass Calculator）投料量计算器
 
 一个面向化学实验的桌面投料量计算工具：输入底物信息与各试剂当量/含量/密度后，自动计算所需质量与体积，并支持从本地试剂数据库按 CAS/名称查询与填充。
@@ -90,4 +92,99 @@ conda create -n rmc -c conda-forge python=3.10 rdkit
 能用。仅结构式绘制会提示 `[RDKit未安装]`，其余计算与查询功能不受影响。
 
 ## 许可证
+[MIT](./LICENSE)
+
+---
+
+# RMC - Reagent Mass Calculator
+
+A desktop reagent mass calculator tool for chemical experiments: automatically calculates required mass and volume based on substrate information and reagent equivalents/purity/density. Supports searching and filling from a local reagent database by CAS/Name.
+
+## Features
+
+- **Substrate Parameters**: Name, Molecular Weight (MW), Mass, Purity
+- **Reagent List**: Name, MW, Density, Purity, Equivalents (Eq) → Automatically calculates Mass/Volume/mmol
+- **CAS/Name Search**: Search and one-click fill into substrate or reagent fields from local `reagents_db.csv`
+- **Structure Preview (Optional)**: Draws molecular structures based on SMILES if RDKit is installed
+- **Context Menu**: Copy row, Delete, Save to database
+- **Bilingual Interface**: Switch between Chinese and English
+
+## Project Structure
+
+- Main Program: [RMC.py](./RMC.py)
+- Reagent Database: [reagents_db.csv](./reagents_db.csv)
+- Python Dependencies: `requirements.txt`
+
+## Requirements
+
+- **Windows** (This project is a desktop GUI, designed for Windows by default)
+- **Python 3.10** (Recommended)
+- **Standard Library**: tkinter (Included with Python)
+
+**Third-party Dependencies**:
+
+- `customtkinter`
+- `Pillow`
+- `rdkit` (Optional, for structure drawing)
+
+## Installation & Running
+
+### Method A: pip (Simplest)
+
+```bash
+pip install -r requirements.txt
+python RMC.py
+```
+
+Note:
+- `requirements.txt` includes `rdkit-pypi`. On some Windows environments, you may need to use Conda to install RDKit (see below).
+
+### Method B: Conda (Recommended, especially for RDKit)
+
+```bash
+conda create -n rmc -c conda-forge python=3.10 rdkit pillow pip
+conda activate rmc
+pip install customtkinter
+python RMC.py
+```
+
+## Reagent Database (reagents_db.csv)
+
+The program reads `reagents_db.csv` in the same directory as the local database, supporting fuzzy matching by CAS or Name.
+
+Current CSV Header Example:
+
+```text
+SMILES,CAS_ref,Name,Density,UNIT,INCHI_KEY,CAS,MW
+```
+
+Field Descriptions (Common):
+
+- `CAS` / `CAS_ref`: CAS Number (for search and deduplication)
+- `Name`: Compound Name
+- `MW`: Molecular Weight (g/mol)
+- `Density`: Density
+- `UNIT`: Density Unit (e.g., `g/cm3`)
+- `SMILES`: For structure drawing (can be empty or `-`)
+
+## EXE File
+Download the EXE file from the release page, no Python installation required.
+
+## FAQ
+
+### 1) What if RDKit installation fails?
+
+On Windows, it is often recommended to install RDKit using Conda:
+
+```bash
+conda create -n rmc -c conda-forge python=3.10 rdkit
+```
+
+Then install the remaining dependencies and run the program in that environment.
+
+### 2) Can I use it without RDKit?
+
+Yes. Only the structure drawing will show `[RDKit Not Installed]`; other calculation and search functions are unaffected.
+
+## License
 [MIT](./LICENSE)
